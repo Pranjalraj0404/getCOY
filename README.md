@@ -1,12 +1,42 @@
-# getCOY — Discover
+# getCOY
 
-A mobile-first, standalone Coy discovery experience built with React, Vite, Express, and SQLite. Home is intentionally blank; Discover is the default tab.
+A standalone, mobile-first discovery app for the Coy SDE Intern Assignment. Explore one profile at a time, like or pass, and discover a connection only when the feeling is mutual.
 
-![Coy Discover on desktop](docs/screenshots/desktop.png)
+Built with **React + Vite**, **Node.js + Express**, and **SQLite**. No external authentication, database server, API keys, or paid services are required.
 
-## Run locally
+![Discover on desktop](docs/screenshots/desktop.png)
 
-Requires **Node.js 22.13 or later** and npm. SQLite is built into Node; no database installation, API keys, or external authentication is needed.
+## Assignment coverage
+
+| Requirement                                             | Status                                                 |
+| ------------------------------------------------------- | ------------------------------------------------------ |
+| Blank Home tab and working Discover tab                 | Implemented                                            |
+| At least 30 mock profiles with all requested fields     | 36 fictional adult profiles                            |
+| Pre-seeded incoming likes for demo matches              | Implemented on the server                              |
+| Right/left swipes, desktop buttons, and smooth feedback | Implemented; keyboard controls also included           |
+| Previously swiped profiles never reappear               | Enforced by persistent backend queries                 |
+| Empty feed state                                        | Implemented                                            |
+| Mutual-only matching and immediate match screen         | Implemented                                            |
+| Matches view                                            | Implemented                                            |
+| Incoming likes stay private until mutual                | Enforced in API responses                              |
+| GET /feed, POST /swipe, GET /matches                    | Implemented, with /api aliases                         |
+| Swipes and matches persist across reloads               | SQLite storage; also survives server restarts          |
+| Part A: two feature suggestions with rationale          | Written; see [Part A](docs/PART_A.md)                  |
+| Part A: first-hand review of the live authenticated app | Not completed                                          |
+| Public GitHub submission                                | Pending successful push; repository access is required |
+
+**Completion status:** Part B's application functionality is implemented. The entire assignment is not yet complete: Part A's live OTP login, crush, email verification, invite, and extra-slots journeys have not been reviewed. The two feature suggestions are provisional and do not claim those features are missing from the live app.
+
+## Prerequisites
+
+- Node.js **22.13 or later**.
+- npm, included with Node.js.
+
+SQLite is built into Node. Node 22 may print an experimental SQLite notice; no separate SQLite installation is needed.
+
+## Quick start
+
+From the project directory:
 
 ```sh
 npm ci
@@ -14,28 +44,110 @@ npm run build
 npm start
 ```
 
-Open **http://localhost:3001**. The first launch creates `data/coy.sqlite` and seeds 36 fictional adult profiles. Images are bundled locally, so browsing works without an image service.
+Open **[http://localhost:3001](http://localhost:3001)**.
 
-For development:
+On first launch, the backend creates `data/coy.sqlite` and seeds the demo. The seed does not reset existing decisions. Portraits are bundled locally, so the app does not call an external image service during use.
+
+The downloadable project ZIP also includes `dist/`. You can use that ready-built output after `npm ci`, or regenerate it with `npm run build`.
+
+### Development
 
 ```sh
 npm run dev
 ```
 
-Open **http://localhost:5173**. Vite proxies API calls to Express on port 3001. If 5173 is occupied, use the next available URL printed by Vite.
+Open the Vite URL printed in the terminal, normally **http://localhost:5173**. Vite proxies `/api` requests to Express on port 3001. If 5173 is occupied, Vite chooses the next available frontend port.
 
-## Try the demo
+Stop an existing production server on port 3001 before starting development.
 
-1. Open Discover. Like the first profile, Ananya, to trigger a mutual match.
-2. Choose **See your matches** to see the connection. Select a match to view their profile.
-3. Return to Discover. Like Arjun to see a one-sided like without a match.
-4. Pass using the X button; like using the heart. Drag right/left on touch screens or desktop, or use the right/left arrow keys.
-5. Reload: previous swipes stay out of the feed and mutual matches remain.
-6. Swipe through all 36 profiles to see the empty state.
+## Demo walkthrough
 
-Incoming-like identities are never included in API responses or client assets. Match details appear only after a recorded mutual like. Passing someone who already liked you reveals nothing.
+1. Start in **Discover**. **Home** is intentionally blank, as required.
+2. Like the first profile, **Ananya**, to trigger a seeded mutual match.
+3. Select **See your matches** to view the connection. Select the match card to open profile details.
+4. Return to Discover. Like **Arjun** to demonstrate a one-sided like: no match is revealed.
+5. Pass with **X**, like with the **heart**, drag left/right, or use the left/right arrow keys.
+6. Reload the page. Previously swiped profiles remain absent and mutual matches persist.
+7. Swipe through all 36 profiles to reach the empty state.
 
-## Verify
+Every profile, biography, age, location, interest list, and incoming like is demo data.
+
+## API reference
+
+Both the assignment paths and their `/api` equivalents are supported.
+
+| Method | Endpoint                     | Result                                        |
+| ------ | ---------------------------- | --------------------------------------------- |
+| GET    | `/feed` or `/api/feed`       | Profiles the user has not swiped on           |
+| POST   | `/swipe` or `/api/swipe`     | Record a like/pass and report mutual matching |
+| GET    | `/matches` or `/api/matches` | All mutual matches                            |
+| GET    | `/api/health`                | Server health                                 |
+
+### Profile shape
+
+```json
+{
+  "id": "p01",
+  "name": "Ananya",
+  "age": 23,
+  "photo": "/portraits/01.jpg",
+  "bio": "A short fictional biography.",
+  "location": "Bengaluru",
+  "interests": ["Design", "Coffee", "Slow Sundays"]
+}
+```
+
+### GET /feed
+
+Returns `{ "profiles": [Profile] }`. An exhausted feed returns `{ "profiles": [] }`.
+
+### POST /swipe
+
+Request:
+
+```json
+{ "profileId": "p01", "action": "like" }
+```
+
+Use `"pass"` for a left swipe. The response contains `profileId`, `action`, `isMatch`, `matchCreated`, and `match`.
+
+- `match` is `null` unless there is a mutual match.
+- A mutual match contains `{ profile, matchedAt }`.
+- `matchCreated` is true only for the first successful matching swipe.
+- Identical retries return the existing outcome without duplicate writes.
+- Changing an already-recorded decision returns HTTP 409.
+- Invalid input returns 400; unknown profiles return 404; oversized bodies return 413.
+- Errors use `{ "error": "Description" }`.
+
+### GET /matches
+
+Returns `{ "matches": [{ "profile": Profile, "matchedAt": "ISO timestamp" }] }`. With no mutual connections, `matches` is an empty array.
+
+### Example requests
+
+```sh
+curl http://localhost:3001/feed
+curl -X POST http://localhost:3001/swipe -H "Content-Type: application/json" -d '{"profileId":"p01","action":"like"}'
+curl http://localhost:3001/matches
+```
+
+These examples use a shell with standard single-quote handling; in Windows PowerShell, `Invoke-RestMethod` is an alternative:
+
+```powershell
+Invoke-RestMethod http://localhost:3001/swipe -Method Post -ContentType "application/json" -Body '{"profileId":"p01","action":"like"}'
+```
+
+## Persistence and privacy
+
+The assignment assumes one logged-in user. SQLite stores profiles, private incoming likes, decisions, and mutual matches.
+
+A transaction records each decision and its conditional match together. Primary keys prevent duplicate swipes and matches. Feed queries exclude any recorded decision, including passes.
+
+The API serializes an explicit allowlist of public profile fields. It does not return incoming-like flags or lists. Passing someone who already liked the user does not reveal that like. Only production assets under `dist/` are served publicly; server files and database files are not static assets.
+
+This is a single-user assignment prototype. Real authentication, messaging, payments, location tracking, moderation, and multi-user account management are outside the requested implementation.
+
+## Tests and verification
 
 ```sh
 npm test
@@ -44,50 +156,53 @@ npx playwright install chromium --only-shell
 npm run test:e2e
 ```
 
-Or run all checks with `npm run check`. Before the first browser run, install Playwright's isolated Chromium headless shell with `npx playwright install chromium --only-shell`. API tests use isolated databases, and each browser test starts its own in-memory backend; tests never change the demo database.
+After installing the browser, `npm run check` runs the backend tests, production build, and browser tests in sequence.
 
-Tests cover complete seeds, public-field allowlists, mutual versus one-sided likes, passing an incoming like, idempotency, conflicting retries, concurrent submissions, malformed/oversized payloads, persistence across database reopen, exhausted feeds, server-file isolation, desktop controls, actual touch gestures, reload behavior, blank Home, modal focus, keyboard navigation, network-error recovery, and empty states.
+| Check                                           | Verified result                                |
+| ----------------------------------------------- | ---------------------------------------------- |
+| Backend tests                                   | 9 passed, 0 failed                             |
+| Production build                                | Passed                                         |
+| Browser interaction scenarios                   | All 7 scenarios passed their assertions        |
+| Browser process cleanup on this Windows machine | Timed out; full browser command exited nonzero |
+| Linux GitHub Actions workflow                   | Included; not yet run                          |
 
-## API
+The backend suite checks seeding, public-field privacy, one-sided and mutual likes, passes, duplicate and concurrent requests, invalid input, feed exhaustion, database restart persistence, and server-file isolation. Browser scenarios cover desktop, actual mobile touch, drag cancellation, keyboard controls, modal focus, reloads, blank Home, empty states, and request-error recovery.
 
-All endpoints are available at the exact assignment paths and at `/api/*` for the frontend.
+Tests use isolated databases and do not change the demo database. Screenshots are in `docs/screenshots/`.
 
-| Method | Path        | Request                                | Response                                              |
-| ------ | ----------- | -------------------------------------- | ----------------------------------------------------- |
-| GET    | /feed       | —                                      | `{ profiles: Profile[] }`                             |
-| POST   | /swipe      | `{ profileId: "p01", action: "like" }` | `{ profileId, action, isMatch, matchCreated, match }` |
-| GET    | /matches    | —                                      | `{ matches: [{ profile, matchedAt }] }`               |
-| GET    | /api/health | —                                      | `{ status: "ok" }`                                    |
+The Windows shutdown issue is recorded in [verification notes](docs/VERIFICATION.md). The full `npm run check` command is not claimed to pass on this machine. A clean Linux verification workflow is provided in `.github/workflows/ci.yml`.
 
-A Profile contains only `id, name, age, photo, bio, location, interests`. Use `"pass"` for a left swipe. `match` is null unless mutual. `matchCreated` is true only on the first successful matching swipe. Identical retries return the existing result without creating duplicates; changing an existing decision returns 409. Invalid input returns 400, unknown profiles 404, oversized payloads 413. Errors use `{ error: "message" }`.
+## Project structure
 
-Example:
-
-```sh
-curl http://localhost:3001/feed
-curl -X POST http://localhost:3001/swipe -H "Content-Type: application/json" -d '{"profileId":"p01","action":"like"}'
-curl http://localhost:3001/matches
+```text
+src/                       React UI, styles, gestures, and match views
+server/
+  app.js                   Express routes, validation, and static serving
+  store.js                 SQLite schema, persistence, and matching
+  profiles.js              Fictional seed data and private demo likes
+  index.js                 Server entry point
+public/                    Local portraits, favicon, and image fallback
+tests/
+  api.test.js              Backend behavior and privacy tests
+  browser/                 Playwright interaction scenarios
+docs/
+  PART_A.md                Two feature proposals and live-review limits
+  REQUIREMENTS.md          Assignment checklist
+  VERIFICATION.md          Recorded results and limitations
+  screenshots/             Desktop, phone, match, and empty-state images
+.github/workflows/ci.yml    Linux build and test workflow
 ```
 
-## Architecture and privacy
+## Configuration and fresh demos
 
-- `src/`: responsive React UI, pointer gestures, animation, match dialog, and matches view.
-- `server/app.js`: Express API, validation, safe errors, security headers, and production assets.
-- `server/store.js`: SQLite schema, server-side matching, and transactional writes.
-- `server/profiles.js`: 36 seed profiles and private mock incoming likes.
-- `data/coy.sqlite`: runtime persistence, excluded from Git.
-- `tests/`: API and real Chromium browser tests.
-- [Part A feature proposals and review limits](docs/PART_A.md).
-- [Requirement-by-requirement checklist](docs/REQUIREMENTS.md).
-- [Verified results and environment limits](docs/VERIFICATION.md).
+| Variable        | Default           | Purpose                |
+| --------------- | ----------------- | ---------------------- |
+| `PORT`          | `3001`            | Backend listening port |
+| `DATABASE_PATH` | `data/coy.sqlite` | SQLite file location   |
 
-The database uses primary keys for one swipe and match per profile. A single synchronous transaction records the swipe and conditional match together. Queries always exclude previously swiped profiles. Public fields are explicitly selected for serialization; incoming-like data stays on the server. Only `dist/` is served as static content.
+The server binds to loopback. The development proxy expects backend port 3001.
 
-This assignment intentionally assumes one logged-in user. There is no real login, chat, location tracking, payment, or claim of production readiness. A public deployment would need authentication, per-user records, rate limiting, backups, and HTTPS. The app binds to loopback by default.
-
-## Data and demo reset
-
-The backend seeds only missing profiles at startup. Reloading or restarting never resets decisions. To get a fresh demo, stop the app and use a new database file:
+To create a fresh demo without deleting the existing database, stop the app and choose a new file.
 
 PowerShell:
 
@@ -102,16 +217,19 @@ macOS/Linux:
 DATABASE_PATH=data/fresh-demo.sqlite npm start
 ```
 
-`PORT` overrides the default backend port. The development proxy expects 3001; use the defaults for `npm run dev`.
+Runtime databases, dependencies, generated builds, test traces, and local output archives are excluded from Git.
 
-## Design and assets
+## Part A proposals
 
-A quiet lavender palette, editorial type, local portrait cards, and a persistent tab bar put discovery first. Includes labeled controls, visible focus, a keyboard-trapped match dialog, reduced-motion support, loading/error states, and a fallback illustration.
+The written proposals are:
 
-Demo portrait photos come from [Random User Generator](https://randomuser.me/) and [Unsplash](https://unsplash.com/). Names, ages, biographies, places, interests, and likes are fictional and do not describe the people pictured. `scripts/download-portraits.mjs` and `scripts/upgrade-portraits.mjs` record the deterministic source URLs; the downloaded files are committed so no request to that service is made during use. Icons: [Lucide](https://lucide.dev/), ISC license. No Coy source code or proprietary assets are used.
+1. **Mutual-only conversations with shared-interest starters**, to help consenting matches begin a conversation without immediately sharing contact details.
+2. **A privacy and safety center**, with clear visibility, notification, pause, block, report, and invitation controls.
 
-## Assignment status
+Each includes its rationale, privacy edge cases, and a success measure in [PART_A.md](docs/PART_A.md). These are proposals based on the assignment brief; the required first-hand live-app review remains pending.
 
-Part B is implemented. Part A contains two reasoned proposals and a transparent review checklist. The live OTP, crush, email, invite, and extra-slots flows were not completed; the user chose to finish the build and document that review limit. No purchase or message was made.
+## Assets
 
-Delivery is local at the user's request after a GitHub write-permission error. The build and all 9 backend tests pass. All 7 browser scenarios passed their assertions, but Windows browser teardown timed out; see the verification note for the precise limit. The included Linux CI workflow has not run.
+Portraits are sourced from [Random User Generator](https://randomuser.me/) and [Unsplash](https://unsplash.com/). Fictional profile details do not describe the people pictured. The download scripts record the image sources; downloaded assets are committed for offline use. Icons are from [Lucide](https://lucide.dev/) under its ISC license.
+
+This is an independent assignment implementation. It does not use Coy's application source code or proprietary image assets.
