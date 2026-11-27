@@ -15,11 +15,11 @@ Verified locally on Windows on 27 November 2026 with Node.js 22.23.2.
 
 The Windows browser processes did not shut down normally after the browser assertions passed. This caused Playwright teardown to time out and the overall browser command to exit nonzero. The project retains the standard Playwright browser lifecycle; temporary machine-specific shutdown workarounds were removed.
 
-Do not describe the full `npm run check` command as passing on this machine. Run it in another environment after `npx playwright install chromium --only-shell`. A Linux GitHub Actions workflow is included for that purpose, but it has not run.
+Do not describe the full `npm run check` command as passing on this machine. Run it in another environment after `npx playwright install chromium --only-shell`. A Linux GitHub Actions workflow runs automatically on pushes. Its current result is available at https://github.com/Pranjalraj0404/getCOY/actions.
 
 ## Delivery
 
-The requested public repository exists, but pushes were rejected with HTTP 403 because the cached GitHub account, devgotAlyf, has no write access. A retry was requested after the initial local delivery. Upload remains pending repository access; no successful GitHub push is claimed.
+The project is published at https://github.com/Pranjalraj0404/getCOY. Git was connected to Pranjalraj0404 through browser login; the main branch was pushed successfully and the remote commit was verified against local HEAD.
 
 The local Git history contains the implementation and documentation. The downloadable ZIP contains the source, documentation, local images, and production `dist/` output. It excludes credentials, runtime databases, dependency directories, test traces, and Git internals.
 

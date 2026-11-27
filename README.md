@@ -8,22 +8,22 @@ Built with **React + Vite**, **Node.js + Express**, and **SQLite**. No external 
 
 ## Assignment coverage
 
-| Requirement                                             | Status                                                 |
-| ------------------------------------------------------- | ------------------------------------------------------ |
-| Blank Home tab and working Discover tab                 | Implemented                                            |
-| At least 30 mock profiles with all requested fields     | 36 fictional adult profiles                            |
-| Pre-seeded incoming likes for demo matches              | Implemented on the server                              |
-| Right/left swipes, desktop buttons, and smooth feedback | Implemented; keyboard controls also included           |
-| Previously swiped profiles never reappear               | Enforced by persistent backend queries                 |
-| Empty feed state                                        | Implemented                                            |
-| Mutual-only matching and immediate match screen         | Implemented                                            |
-| Matches view                                            | Implemented                                            |
-| Incoming likes stay private until mutual                | Enforced in API responses                              |
-| GET /feed, POST /swipe, GET /matches                    | Implemented, with /api aliases                         |
-| Swipes and matches persist across reloads               | SQLite storage; also survives server restarts          |
-| Part A: two feature suggestions with rationale          | Written; see [Part A](docs/PART_A.md)                  |
-| Part A: first-hand review of the live authenticated app | Not completed                                          |
-| Public GitHub submission                                | Pending successful push; repository access is required |
+| Requirement                                             | Status                                                                         |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| Blank Home tab and working Discover tab                 | Implemented                                                                    |
+| At least 30 mock profiles with all requested fields     | 36 fictional adult profiles                                                    |
+| Pre-seeded incoming likes for demo matches              | Implemented on the server                                                      |
+| Right/left swipes, desktop buttons, and smooth feedback | Implemented; keyboard controls also included                                   |
+| Previously swiped profiles never reappear               | Enforced by persistent backend queries                                         |
+| Empty feed state                                        | Implemented                                                                    |
+| Mutual-only matching and immediate match screen         | Implemented                                                                    |
+| Matches view                                            | Implemented                                                                    |
+| Incoming likes stay private until mutual                | Enforced in API responses                                                      |
+| GET /feed, POST /swipe, GET /matches                    | Implemented, with /api aliases                                                 |
+| Swipes and matches persist across reloads               | SQLite storage; also survives server restarts                                  |
+| Part A: two feature suggestions with rationale          | Written; see [Part A](docs/PART_A.md)                                          |
+| Part A: first-hand review of the live authenticated app | Not completed                                                                  |
+| Public GitHub submission                                | Published at [Pranjalraj0404/getCOY](https://github.com/Pranjalraj0404/getCOY) |
 
 **Completion status:** Part B's application functionality is implemented. The entire assignment is not yet complete: Part A's live OTP login, crush, email verification, invite, and extra-slots journeys have not been reviewed. The two feature suggestions are provisional and do not claim those features are missing from the live app.
 
@@ -158,13 +158,13 @@ npm run test:e2e
 
 After installing the browser, `npm run check` runs the backend tests, production build, and browser tests in sequence.
 
-| Check                                           | Verified result                                |
-| ----------------------------------------------- | ---------------------------------------------- |
-| Backend tests                                   | 9 passed, 0 failed                             |
-| Production build                                | Passed                                         |
-| Browser interaction scenarios                   | All 7 scenarios passed their assertions        |
-| Browser process cleanup on this Windows machine | Timed out; full browser command exited nonzero |
-| Linux GitHub Actions workflow                   | Included; not yet run                          |
+| Check                                           | Verified result                                                          |
+| ----------------------------------------------- | ------------------------------------------------------------------------ |
+| Backend tests                                   | 9 passed, 0 failed                                                       |
+| Production build                                | Passed                                                                   |
+| Browser interaction scenarios                   | All 7 scenarios passed their assertions                                  |
+| Browser process cleanup on this Windows machine | Timed out; full browser command exited nonzero                           |
+| Linux GitHub Actions workflow                   | [Check the latest run](https://github.com/Pranjalraj0404/getCOY/actions) |
 
 The backend suite checks seeding, public-field privacy, one-sided and mutual likes, passes, duplicate and concurrent requests, invalid input, feed exhaustion, database restart persistence, and server-file isolation. Browser scenarios cover desktop, actual mobile touch, drag cancellation, keyboard controls, modal focus, reloads, blank Home, empty states, and request-error recovery.
 
