@@ -21,11 +21,11 @@ Built with **React + Vite**, **Node.js + Express**, and **SQLite**. No external 
 | Incoming likes stay private until mutual                | Enforced in API responses                                                      |
 | GET /feed, POST /swipe, GET /matches                    | Implemented, with /api aliases                                                 |
 | Swipes and matches persist across reloads               | SQLite storage; also survives server restarts                                  |
-| Part A: two feature suggestions with rationale          | Written; see [Part A](docs/PART_A.md)                                          |
-| Part A: first-hand review of the live authenticated app | Not completed                                                                  |
+| Part A: two feature suggestions with rationale          | Completed with first-hand evidence; see [Part A](docs/PART_A.md)               |
+| Part A: first-hand review of the live authenticated app | Completed on 27 November 2026; see Part A report                               |
 | Public GitHub submission                                | Published at [Pranjalraj0404/getCOY](https://github.com/Pranjalraj0404/getCOY) |
 
-**Completion status:** Part B's application functionality is implemented. The entire assignment is not yet complete: Part A's live OTP login, crush, email verification, invite, and extra-slots journeys have not been reviewed. The two feature suggestions are provisional and do not claim those features are missing from the live app.
+**Completion status:** Parts A and B are complete within the assignment's scope. Part A documents the live phone OTP, add-crush, email verification, invitation, and extra-slots walkthrough plus two feature recommendations. The account owner completed authentication directly; the approved crush test used a synthetic address. No purchase was made. Part B's standalone app and all 16 automated tests are verified.
 
 ## Prerequisites
 
@@ -219,14 +219,16 @@ DATABASE_PATH=data/fresh-demo.sqlite npm start
 
 Runtime databases, dependencies, generated builds, test traces, and local output archives are excluded from Git.
 
-## Part A proposals
+## Part A: live review and proposals
 
-The written proposals are:
+The five required live journeys were reviewed on 27 November 2026. The report separates observed UI behavior from untested delivery, payments, and referral conversion. It excludes personal account details.
 
-1. **Mutual-only conversations with shared-interest starters**, to help consenting matches begin a conversation without immediately sharing contact details.
-2. **A privacy and safety center**, with clear visibility, notification, pause, block, report, and invitation controls.
+The two recommendations are:
 
-Each includes its rationale, privacy edge cases, and a success measure in [PART_A.md](docs/PART_A.md). These are proposals based on the assignment brief; the required first-hand live-app review remains pending.
+1. **A short undo window before notification**, so an accidental add can be cancelled before notifying someone and consuming a slot permanently.
+2. **Independent phone/email discoverability and notification controls**, so users can manage contact-based discovery and anonymous-admirer alerts separately from match and chat notifications.
+
+Each includes first-hand evidence, rationale, expected behavior, privacy edge cases, and a success measure in [PART_A.md](docs/PART_A.md). These are product recommendations; implementing them is not part of the standalone Discover build.
 
 ## Assets
 

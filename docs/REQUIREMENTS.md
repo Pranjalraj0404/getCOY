@@ -2,8 +2,12 @@
 
 ## Part A
 
-- [ ] Complete live phone OTP, crush, email, invite, and extra-slots journeys. Not completed; [review limits are explicit](PART_A.md).
-- [x] Prepare two feature proposals, rationale, privacy edge cases, and success measures. These remain provisional until first-hand review.
+- [x] Reviewed phone OTP login; the account owner completed sign-in and the authenticated result was inspected.
+- [x] Added one explicitly approved synthetic test crush; confirmed the saved entry and 1/3 slot count.
+- [x] Reviewed email verification; the account owner completed verification and the resulting Profile state was inspected.
+- [x] Copied the invite link and inspected its signed-out, prefilled-code landing page.
+- [x] Inspected the extra-slots packs and referral alternative without starting checkout or purchasing.
+- [x] Wrote two specific feature recommendations with observed evidence and rationale. See [PART_A.md](PART_A.md).
 
 ## Part B
 

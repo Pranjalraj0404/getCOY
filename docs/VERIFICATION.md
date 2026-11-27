@@ -31,4 +31,4 @@ The local Git history contains the implementation and documentation. The downloa
 
 The app runs at http://localhost:3001 while the local server remains active. To restart from the project directory, use `npm start`. From a fresh ZIP, install dependencies first with `npm ci`; the ready-built output is included, and `npm run build` regenerates it.
 
-Part A's two feature proposals are in [PART_A.md](PART_A.md); its live authenticated journeys were not completed, as the user requested.
+Part A's five live journeys were reviewed on 27 November 2026. The account owner completed phone OTP and email verification. An explicitly approved synthetic test crush was saved, the copied invitation was inspected while signed out, and extra slots were viewed without payment. The two revised feature recommendations and precise review boundaries are in [PART_A.md](PART_A.md). No private account details or browser session files are published.
