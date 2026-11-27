@@ -22,7 +22,7 @@
 - [x] SQLite persistence for swipes and matches.
 - [x] Automated tests for backend behavior, privacy, persistence, and real browser interactions.
 - [x] Setup instructions, demo sequence, API documentation, and design notes.
-- [ ] Public GitHub upload: not completed. Push access was denied; the user chose local delivery. Source is committed locally.
+- [ ] Public GitHub upload: pending repository write access. The latest push retry returned HTTP 403. Source and the complete README are committed locally.
 
 ## Deliberate boundaries
 

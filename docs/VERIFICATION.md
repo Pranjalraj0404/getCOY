@@ -19,7 +19,7 @@ Do not describe the full `npm run check` command as passing on this machine. Run
 
 ## Delivery
 
-The requested public repository exists, but the push was rejected because the computer's Git credentials belong to an account without write permission. The user then explicitly chose local delivery. No GitHub upload is claimed.
+The requested public repository exists, but pushes were rejected with HTTP 403 because the cached GitHub account, devgotAlyf, has no write access. A retry was requested after the initial local delivery. Upload remains pending repository access; no successful GitHub push is claimed.
 
 The local Git history contains the implementation and documentation. The downloadable ZIP contains the source, documentation, local images, and production `dist/` output. It excludes credentials, runtime databases, dependency directories, test traces, and Git internals.
 
