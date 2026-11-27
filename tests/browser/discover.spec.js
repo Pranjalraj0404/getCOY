@@ -1,46 +1,8 @@
 import { test as base, expect } from "@playwright/test";
 import { once } from "node:events";
-import { execFile } from "node:child_process";
-import { promisify } from "node:util";
-const execute = promisify(execFile);
 import { createApp } from "../../server/app.js";
 import { createStore } from "../../server/store.js";
 const test = base.extend({
-  // A separate browser server allows bounded cleanup on Windows as well as Unix.
-  browser: [
-    async ({ playwright }, use) => {
-      const server = await playwright.chromium.launchServer({
-        headless: true,
-        args: ["--no-proxy-server"],
-      });
-      const browser = await playwright.chromium.connect(server.wsEndpoint());
-      try {
-        await use(browser);
-      } finally {
-        let timer;
-        await Promise.race([
-          server.close(),
-          new Promise((resolve) => {
-            timer = setTimeout(resolve, 5000);
-          }),
-        ]);
-        clearTimeout(timer);
-        if (server.process().exitCode === null) {
-          if (process.platform === "win32") {
-            // Terminate only the isolated browser process tree created above.
-            await execute(
-              "taskkill.exe",
-              ["/PID", String(server.process().pid), "/T", "/F"],
-              { windowsHide: true, timeout: 10000 },
-            );
-          } else {
-            await server.kill();
-          }
-        }
-      }
-    },
-    { scope: "worker" },
-  ],
   baseURL: async ({}, use) => {
     const store = createStore(":memory:");
     const server = createApp(store).listen(0, "127.0.0.1");
