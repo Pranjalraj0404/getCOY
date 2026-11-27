@@ -11,7 +11,13 @@ Verified locally on Windows on 27 November 2026 with Node.js 22.23.2.
 - Desktop, mobile, match, and empty-state screenshots were visually reviewed.
 - Local production server responded with HTTP 200, a 36-profile feed, and zero matches before handoff. Test databases are isolated from this demo.
 
-## Environment limit
+## Clean Linux CI verification
+
+The full `npm run check` command passed in GitHub Actions on 27 November 2026: 9 backend tests, the production build, and 7 browser tests. The successful run verified commit `fd9cca76b0a9d5db054994f4add86ef2e345d9da`; subsequent changes only update delivery documentation.
+
+Run: https://github.com/Pranjalraj0404/getCOY/actions/runs/46028879403
+
+## Local Windows environment limit
 
 The Windows browser processes did not shut down normally after the browser assertions passed. This caused Playwright teardown to time out and the overall browser command to exit nonzero. The project retains the standard Playwright browser lifecycle; temporary machine-specific shutdown workarounds were removed.
 

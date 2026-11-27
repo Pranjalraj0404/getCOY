@@ -158,19 +158,19 @@ npm run test:e2e
 
 After installing the browser, `npm run check` runs the backend tests, production build, and browser tests in sequence.
 
-| Check                                           | Verified result                                                          |
-| ----------------------------------------------- | ------------------------------------------------------------------------ |
-| Backend tests                                   | 9 passed, 0 failed                                                       |
-| Production build                                | Passed                                                                   |
-| Browser interaction scenarios                   | All 7 scenarios passed their assertions                                  |
-| Browser process cleanup on this Windows machine | Timed out; full browser command exited nonzero                           |
-| Linux GitHub Actions workflow                   | [Check the latest run](https://github.com/Pranjalraj0404/getCOY/actions) |
+| Check                                           | Verified result                                                                                      |
+| ----------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Backend tests                                   | 9 passed, 0 failed                                                                                   |
+| Production build                                | Passed                                                                                               |
+| Browser interaction scenarios                   | All 7 scenarios passed their assertions                                                              |
+| Browser process cleanup on this Windows machine | Timed out; full browser command exited nonzero                                                       |
+| Linux GitHub Actions workflow                   | [Passed: full build and 16 tests](https://github.com/Pranjalraj0404/getCOY/actions/runs/46028879403) |
 
 The backend suite checks seeding, public-field privacy, one-sided and mutual likes, passes, duplicate and concurrent requests, invalid input, feed exhaustion, database restart persistence, and server-file isolation. Browser scenarios cover desktop, actual mobile touch, drag cancellation, keyboard controls, modal focus, reloads, blank Home, empty states, and request-error recovery.
 
 Tests use isolated databases and do not change the demo database. Screenshots are in `docs/screenshots/`.
 
-The Windows shutdown issue is recorded in [verification notes](docs/VERIFICATION.md). The full `npm run check` command is not claimed to pass on this machine. A clean Linux verification workflow is provided in `.github/workflows/ci.yml`.
+The Windows shutdown issue is recorded in [verification notes](docs/VERIFICATION.md). The full `npm run check` command passed in clean Linux GitHub Actions: 9 backend tests, the production build, and 7 browser tests. The local Windows teardown limit remains documented separately. See the [successful verification run](https://github.com/Pranjalraj0404/getCOY/actions/runs/46028879403).
 
 ## Project structure
 
