@@ -1,0 +1,28 @@
+# Verification and handoff
+
+Verified locally on Windows on 27 November 2026 with Node.js 22.23.2.
+
+## Passed
+
+- Production build: `npm run build`.
+- Backend tests: `npm test`, 9 passed, 0 failed.
+- Production dependencies: `npm audit --omit=dev`, no known vulnerabilities reported.
+- Seven browser scenarios completed their assertions: mutual matching and modal focus, one-sided privacy and blank Home, pointer swipes, actual mobile touch swipes, keyboard and failed-request recovery, exhausted feeds, and initial-load retry.
+- Desktop, mobile, match, and empty-state screenshots were visually reviewed.
+- Local production server responded with HTTP 200, a 36-profile feed, and zero matches before handoff. Test databases are isolated from this demo.
+
+## Environment limit
+
+The Windows browser processes did not shut down normally after the browser assertions passed. This caused Playwright teardown to time out and the overall browser command to exit nonzero. The project retains the standard Playwright browser lifecycle; temporary machine-specific shutdown workarounds were removed.
+
+Do not describe the full `npm run check` command as passing on this machine. Run it in another environment after `npx playwright install chromium --only-shell`. A Linux GitHub Actions workflow is included for that purpose, but it has not run.
+
+## Delivery
+
+The requested public repository exists, but the push was rejected because the computer's Git credentials belong to an account without write permission. The user then explicitly chose local delivery. No GitHub upload is claimed.
+
+The local Git history contains the implementation and documentation. The downloadable ZIP contains the source, documentation, local images, and production `dist/` output. It excludes credentials, runtime databases, dependency directories, test traces, and Git internals.
+
+The app runs at http://localhost:3001 while the local server remains active. To restart from the project directory, use `npm start`. From a fresh ZIP, install dependencies first with `npm ci`; the ready-built output is included, and `npm run build` regenerates it.
+
+Part A's two feature proposals are in [PART_A.md](PART_A.md); its live authenticated journeys were not completed, as the user requested.

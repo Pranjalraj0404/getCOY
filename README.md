@@ -79,6 +79,7 @@ curl http://localhost:3001/matches
 - `tests/`: API and real Chromium browser tests.
 - [Part A feature proposals and review limits](docs/PART_A.md).
 - [Requirement-by-requirement checklist](docs/REQUIREMENTS.md).
+- [Verified results and environment limits](docs/VERIFICATION.md).
 
 The database uses primary keys for one swipe and match per profile. A single synchronous transaction records the swipe and conditional match together. Queries always exclude previously swiped profiles. Public fields are explicitly selected for serialization; incoming-like data stays on the server. Only `dist/` is served as static content.
 
@@ -112,3 +113,5 @@ Demo portrait photos come from [Random User Generator](https://randomuser.me/) a
 ## Assignment status
 
 Part B is implemented. Part A contains two reasoned proposals and a transparent review checklist. The live OTP, crush, email, invite, and extra-slots flows were not completed; the user chose to finish the build and document that review limit. No purchase or message was made.
+
+Delivery is local at the user's request after a GitHub write-permission error. The build and all 9 backend tests pass. All 7 browser scenarios passed their assertions, but Windows browser teardown timed out; see the verification note for the precise limit. The included Linux CI workflow has not run.

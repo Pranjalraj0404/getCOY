@@ -6,3 +6,4 @@ playwright-report/
 test-results/
 tmp/
 .env
+output/
